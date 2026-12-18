@@ -1,0 +1,13 @@
+# Install PyTorch with CUDA first (see README), then: pip install -r requirements.txt
+torch>=2.2
+numpy
+pandas
+scipy
+scikit-image
+opencv-python
+matplotlib
+pillow
+pyyaml
+ipykernel
+nbformat
+# optional: lpips, torchvision

@@ -1,0 +1,87 @@
+audit_idx,image_id,source_archive,split_v2,calibration_role,bucket,native_w,native_h,is_landscape,bc_nat,visual_is_vignette,visual_has_dark_frame_artifact,visual_category,visual_notes
+0,ISIC_0014688,off_val150,off_val_clean,dev_calibration,high_lesion_ov,6648,4398,True,True,True,True,optical_bezel_corner,Crisp black BR bezel wedge + BL corner darkening
+1,ISIC_0015062,off_val150,off_val_clean,dev_calibration,high_lesion_ov,6602,4380,True,True,False,False,dark_lesion_fp,Dark top-mid border-clipped lesion; bright corners
+2,ISIC_0015372,off_val150,off_val_clean,dev_calibration,high_lesion_ov,6668,4419,True,True,False,False,dark_lesion_fp,Dark top-right border-clipped lesion; bright corners
+3,ISIC_0014790,test_v2,confirm_all,confirm_test_holdout,high_lesion_ov,6641,4441,True,False,False,False,dark_lesion_fp,Large dark melanoma filling right/center; bright TL/BL skin
+4,ISIC_0015009,test_v2,confirm_all,confirm_test_holdout,high_lesion_ov,6668,4439,True,True,False,False,dark_lesion_fp,Dark bottom-mid border lesion; bright TL/TR corners
+5,ISIC_0015229,test_v2,confirm_all,confirm_test_holdout,high_lesion_ov,6661,4420,True,True,True,True,optical_bezel_corner,Crisp black BR corner dermoscope casing wedge in zoom
+6,ISIC_0010329,train2000,internal_test,internal_test_holdout,high_lesion_ov,1024,768,True,True,True,True,optical_circular,4-corner circular dermoscope aperture darkening in zoom
+7,ISIC_0014762,train2000,train,dev_calibration,high_lesion_ov,6628,4419,True,True,False,False,dark_lesion_fp,Dark top-right border lesion; bright corners
+8,ISIC_0012109,off_val150,off_val_clean,dev_calibration,naive_ne_rim,3008,2000,True,False,True,True,optical_circular,Subtle dark corner aperture on landscape image
+9,ISIC_0014618,off_val150,off_val_clean,dev_calibration,naive_ne_rim,2592,1936,True,False,True,True,optical_circular,Corner aperture darkening missed by naive border
+10,ISIC_0014624,off_val150,off_val_clean,dev_calibration,naive_ne_rim,2592,1936,True,False,True,True,optical_circular,Corner aperture darkening missed by naive border
+11,ISIC_0015447,test_v2,confirm_all,confirm_test_holdout,naive_ne_rim,6641,4420,True,False,True,True,optical_bezel_corner,Zoomed BL black bezel wedge on landscape image
+12,ISIC_0014647,test_v2,confirm_all,confirm_test_holdout,naive_ne_rim,2592,1936,True,False,True,True,optical_circular,Corner aperture darkening missed by naive border
+13,ISIC_0014626,test_v2,confirm_all,confirm_test_holdout,naive_ne_rim,2592,1936,True,True,True,True,optical_circular,Corner aperture darkening missed by naive border
+14,ISIC_0013529,test_v2,confirm_all,confirm_test_holdout,naive_ne_rim,4288,2848,True,False,True,True,optical_circular,Subtle top/bottom corner aperture missed by naive border
+15,ISIC_0013738,test_v2,confirm_all,confirm_test_holdout,naive_ne_rim,4288,2848,True,False,True,True,optical_circular,Subtle top/bottom corner aperture missed by naive border
+16,ISIC_0013975,train2000,train,dev_calibration,naive_ne_rim,3008,2000,True,False,True,True,optical_circular,Corner aperture darkening missed by naive border
+17,ISIC_0013034,train2000,internal_test,internal_test_holdout,naive_ne_rim,3008,2000,True,False,True,True,optical_bezel_corner,Zoomed 4-corner dark metallic octagonal bezel
+18,ISIC_0013737,train2000,internal_test,internal_test_holdout,naive_ne_rim,4288,2848,True,False,True,True,optical_circular,Corner aperture darkening missed by naive border
+19,ISIC_0014360,train2000,train,dev_calibration,naive_ne_rim,4288,2848,True,False,True,True,optical_circular,Corner aperture darkening missed by naive border
+20,ISIC_0000176,train2000,train,dev_calibration,portrait,944,1127,False,False,False,False,clean_no_vignette,Portrait image; clean bright corners
+21,ISIC_0000243,train2000,train,dev_calibration,portrait,576,768,False,False,False,False,clean_no_vignette,Portrait image; clean corners
+22,ISIC_0000252,train2000,train,dev_calibration,portrait,576,768,False,False,True,True,optical_circular,Portrait image; large 4-corner circular aperture
+23,ISIC_0000253,train2000,train,dev_calibration,portrait,576,768,False,False,True,True,optical_circular,Portrait image; 4-corner circular aperture
+24,ISIC_0000262,train2000,validation,dev_calibration,portrait,576,768,False,False,False,False,clean_no_vignette,Portrait image; clean corners
+25,ISIC_0000269,train2000,train,dev_calibration,portrait,576,768,False,False,True,True,optical_circular,Portrait image; large 4-corner circular aperture
+26,ISIC_0012654,test_v2,confirm_all,confirm_test_holdout,large_vig_50px,2304,1536,True,False,True,True,optical_circular,Large dark corner aperture
+27,ISIC_0015125,test_v2,confirm_all,confirm_test_holdout,large_vig_50px,6662,4422,True,False,True,True,optical_circular,Large dark corner aperture
+28,ISIC_0015133,test_v2,confirm_all,confirm_test_holdout,large_vig_50px,6621,4420,True,False,True,True,optical_circular,Large circular dermoscope aperture
+29,ISIC_0015140,test_v2,confirm_all,confirm_test_holdout,large_vig_50px,6662,4382,True,True,True,True,optical_circular,Large dark corner aperture
+30,ISIC_0015142,test_v2,confirm_all,confirm_test_holdout,large_vig_50px,6682,4401,True,False,True,True,optical_circular,Large 3-corner aperture
+31,ISIC_0000030,train2000,internal_test,internal_test_holdout,large_vig_50px,1503,1129,True,False,True,True,optical_circular_white_frame,4-corner aperture sealed behind 1-2px white frame
+32,ISIC_0000031,train2000,train,dev_calibration,large_vig_50px,1504,1129,True,False,True,True,optical_circular_white_frame,4-corner aperture sealed behind 1-2px white frame
+33,ISIC_0000036,train2000,train,dev_calibration,large_vig_50px,1504,1129,True,False,True,True,optical_circular_white_frame,Heavy 4-corner circular aperture behind 1-2px white frame
+34,ISIC_0000044,train2000,train,dev_calibration,large_vig_50px,1504,1129,True,False,True,True,optical_circular_white_frame,4-corner aperture sealed behind 1-2px white frame
+35,ISIC_0000045,train2000,train,dev_calibration,large_vig_50px,1504,1129,True,False,True,True,optical_circular_white_frame,Heavy 4-corner aperture sealed behind 1-2px white frame
+36,ISIC_0006815,off_val150,off_val_clean,dev_calibration,med_vig_6_49,4288,2848,True,False,True,True,optical_circular,Medium single/multi-corner aperture
+37,ISIC_0008524,off_val150,off_val_clean,dev_calibration,med_vig_6_49,4288,2848,True,False,True,True,optical_circular,Medium dark corner aperture
+38,ISIC_0012538,off_val150,off_val_clean,dev_calibration,med_vig_6_49,4288,2848,True,False,True,True,optical_circular,Medium 2-corner dark aperture
+39,ISIC_0013128,off_val150,off_val_clean,dev_calibration,med_vig_6_49,3872,2592,True,False,True,True,optical_bezel_corner,TR/BR black dermoscope bezel verified in zoom
+40,ISIC_0012086,test_v2,confirm_all,confirm_test_holdout,med_vig_6_49,4288,2848,True,False,True,True,optical_circular,Medium dark corner aperture
+41,ISIC_0012092,test_v2,confirm_all,confirm_test_holdout,med_vig_6_49,4288,2848,True,False,True,True,optical_circular,Medium 2-corner dark aperture
+42,ISIC_0012425,test_v2,confirm_all,confirm_test_holdout,med_vig_6_49,4288,2848,True,False,True,True,optical_circular,Medium dark corner aperture
+43,ISIC_0012510,test_v2,confirm_all,confirm_test_holdout,med_vig_6_49,4288,2848,True,True,True,True,optical_bezel_corner,4-corner metallic octagonal bezel verified in zoom
+44,ISIC_0000098,train2000,internal_test,internal_test_holdout,med_vig_6_49,2048,1536,True,False,True,True,optical_circular,Medium 3-corner circular aperture
+45,ISIC_0000110,train2000,validation,dev_calibration,med_vig_6_49,2048,1536,True,False,True,True,optical_circular,Medium 2-corner circular aperture
+46,ISIC_0000134,train2000,validation,dev_calibration,med_vig_6_49,2048,1536,True,False,True,True,optical_circular,Medium 2-corner circular aperture
+47,ISIC_0000135,train2000,train,dev_calibration,med_vig_6_49,2272,1704,True,False,True,True,optical_circular,Medium dark corner aperture
+48,ISIC_0007235,off_val150,off_val_clean,dev_calibration,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Metallic octagonal bezel corner verified in zoom
+49,ISIC_0012099,off_val150,off_val_clean,dev_calibration,tiny_rim_1_5,3008,2000,True,False,True,True,optical_bezel_corner,Metallic octagonal bezel corner verified in zoom
+50,ISIC_0012492,off_val150,off_val_clean,dev_calibration,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Metallic bezel corner verified in zoom
+51,ISIC_0012927,off_val150,off_val_clean,dev_calibration,tiny_rim_1_5,3872,2592,True,False,True,True,optical_bezel_corner,Metallic bezel corner verified in zoom
+52,ISIC_0012223,test_v2,confirm_all,confirm_test_holdout,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Metallic bezel corner (gray~16-30) verified in zoom
+53,ISIC_0012240,test_v2,confirm_all,confirm_test_holdout,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Metallic bezel corner verified in zoom
+54,ISIC_0012272,test_v2,confirm_all,confirm_test_holdout,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Metallic bezel corner (gray~17-30) verified in zoom
+55,ISIC_0012428,test_v2,confirm_all,confirm_test_holdout,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Metallic bezel corner verified in zoom
+56,ISIC_0012493,test_v2,confirm_all,confirm_test_holdout,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Metallic bezel corner verified in zoom
+57,ISIC_0000237,train2000,train,dev_calibration,tiny_rim_1_5,1024,768,True,False,True,True,optical_bezel_corner,Dark corner bezel verified in zoom
+58,ISIC_0001102,train2000,train,dev_calibration,tiny_rim_1_5,3072,2304,True,False,True,True,optical_bezel_corner,Dark corner bezel verified in zoom
+59,ISIC_0002616,train2000,train,dev_calibration,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Dark corner bezel verified in zoom
+60,ISIC_0002780,train2000,train,dev_calibration,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Dark corner bezel verified in zoom
+61,ISIC_0002836,train2000,train,dev_calibration,tiny_rim_1_5,4288,2848,True,False,True,True,optical_bezel_corner,Dark corner bezel verified in zoom
+62,ISIC_0014923,train2000,train,dev_calibration,res256_nat_only,6748,4499,True,False,True,True,optical_bezel_corner,BL/BR tiny black bezel wedges + black left edge in zoom
+63,ISIC_0014961,test_v2,confirm_all,confirm_test_holdout,res256_nat_only,6688,4459,True,True,False,False,edge_dead_row_fp,1-2px black top sensor row [0..1]; clean bright skin corners
+64,ISIC_0014963,test_v2,confirm_all,confirm_test_holdout,res256_nat_only,6688,4459,True,True,False,False,edge_dead_row_fp,1px black bottom sensor row; clean bright corners
+65,ISIC_0014835,test_v2,confirm_all,confirm_test_holdout,res256_nat_only,6681,4461,True,False,False,False,edge_dead_row_fp,1px black bottom sensor row; clean pink corners in zoom
+66,ISIC_0014735,train2000,train,dev_calibration,res256_nat_only,6648,4399,True,True,False,False,edge_dead_row_fp,1px black top sensor row; clean pale corners
+67,ISIC_0014955,test_v2,confirm_all,confirm_test_holdout,res256_nat_only,6688,4439,True,False,False,False,ruler_fp,Bold black-white zebra ruler along bottom edge; clean corners
+68,ISIC_0015082,train2000,train,dev_calibration,res256_nat_only,6708,4439,True,True,False,False,edge_dead_row_fp,1px black top sensor row + AWK text; clean orange skin corners
+69,ISIC_0015144,off_val150,off_val_clean,dev_calibration,res256_nat_only,6641,4420,True,False,False,False,ruler_fp,Bold zebra ruler along bottom edge; clean bright skin corners
+70,ISIC_0011224,train2000,train,dev_calibration,res256_nat_only,1024,768,True,False,False,False,ruler_fp,Diagonal black ruler ticks in BR corner; bright skin corners
+71,ISIC_0014712,off_val150,off_val_clean,dev_calibration,res256_nat_only,6621,4422,True,False,False,False,dark_lesion_fp,Dark mid-left lesion + hair shadow; bright right corners & TL
+72,ISIC_0015627,off_val150,off_val_clean,dev_calibration,res256_nat_only,6608,4379,True,False,False,False,clean_no_vignette,Clean bright orange-red skin in all 4 zoom corners
+73,ISIC_0012956,off_val150,off_val_clean,dev_calibration,res256_nat_only,3872,2592,True,False,True,True,optical_bezel_corner,Crisp triangular black/blue bezel in BL & TL zoom corners
+74,ISIC_0009995,off_val150,off_val_clean,dev_calibration,bc_clean_ctrl,1024,768,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+75,ISIC_0012417,off_val150,off_val_clean,dev_calibration,bc_clean_ctrl,4288,2848,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+76,ISIC_0013828,off_val150,off_val_clean,dev_calibration,bc_clean_ctrl,3008,2000,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+77,ISIC_0014857,off_val150,off_val_clean,dev_calibration,bc_clean_ctrl,6628,4439,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+78,ISIC_0012356,test_v2,confirm_all,confirm_test_holdout,bc_clean_ctrl,3008,2000,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+79,ISIC_0012837,test_v2,confirm_all,confirm_test_holdout,bc_clean_ctrl,3872,2592,True,True,True,True,optical_bezel_corner,Dark metallic/circular lens ring framing TL/TR/BR corners
+80,ISIC_0013169,test_v2,confirm_all,confirm_test_holdout,bc_clean_ctrl,3008,2000,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+81,ISIC_0013473,test_v2,confirm_all,confirm_test_holdout,bc_clean_ctrl,4288,2848,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+82,ISIC_0000160,train2000,train,dev_calibration,bc_clean_ctrl,722,540,True,True,False,True,scanner_frame_bar,Solid 36px black top horizontal bar behind 1px white frame; not radial lens vignette
+83,ISIC_0000202,train2000,train,dev_calibration,bc_clean_ctrl,1502,1051,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+84,ISIC_0000203,train2000,train,dev_calibration,bc_clean_ctrl,1502,1051,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control
+85,ISIC_0000204,train2000,validation,dev_calibration,bc_clean_ctrl,1456,1018,True,True,False,False,clean_no_vignette,Clean skin corners; border-clipped control

@@ -1,0 +1,25 @@
+# Settings for C311_Curvature_Research_v3.ipynb. Change MODE in the notebook (Section 6).
+# Changing any training setting starts a new run folder.
+size: 128
+batch: 8
+epochs: 40
+detector_epochs: 40
+seeds: [42, 43, 44]
+n_train: 1400
+n_val: 300
+n_test: 300
+lr: 0.0002
+lambda_l1: 100.0
+lambda_edge: 25.0
+alpha: 0.25
+gain: 4.0
+lambda_geo: 5.0          # untuned starting value (models G and H only)
+sigmas: [1.5, 3.0]
+ablation_models: [B, S, D, G, H]
+data_dirs: [data, ".", ".."]
+legacy_dir: ""           # e.g. "../research_128_94ac2eda95" to score your old checkpoints
+eval_split: val          # val | test | confirm
+smooth_margin_px: 0.10
+use_lpips: false         # needs: pip install lpips
+use_kid: false           # needs torchvision; downloads Inception weights
+max_minutes: 0

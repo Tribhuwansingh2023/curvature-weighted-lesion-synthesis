@@ -1,0 +1,57 @@
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+
+# Raw datasets, archives & cached tensors
+data/*.zip
+data/cache/
+
+# Model checkpoints & large weight/array artifacts
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+
+# Temporary runs, generated images & legacy figure dumps
+results/**/generated/
+results/smoke_*/
+logs/smoke_*/
+figures/
+
+# Large per-image / local-only audit artifacts (preserved locally)
+reports/C311_REMEDIATION_V1/BASELINE_SHA256_MANIFEST.json
+reports/C311_REMEDIATION_V1/preprocessing_per_image.csv
+reports/C311_REMEDIATION_V1/duplicate_manifest.csv
+reports/C311_REMEDIATION_V1/image_signatures_manifest.csv
+reports/C311_REMEDIATION_V1/stage6_eval/remediated_per_image_metrics.csv
+reports/C311_REMEDIATION_V1/stage6_eval/detector_critic_co_adaptation.csv
+reports/C311_REMEDIATION_V1/review_sheets/duplicate_review_sheet_*.png
+
+# Blinded human study sealed keys, blinded images & raw annotations
+reports/C311_REMEDIATION_V1/blinded_human_study/sealed/
+reports/C311_REMEDIATION_V1/blinded_human_study/blind_images/
+reports/C311_REMEDIATION_V1/blinded_human_study/annotations/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

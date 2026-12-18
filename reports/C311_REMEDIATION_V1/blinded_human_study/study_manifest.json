@@ -1,0 +1,16 @@
+{
+  "n_blinded_items": 64,
+  "models": [
+    "B",
+    "C",
+    "D",
+    "H"
+  ],
+  "seed": 20261218,
+  "display_scale": 4,
+  "base_resolution": [
+    128,
+    128
+  ],
+  "status": "pending_human_annotation"
+}

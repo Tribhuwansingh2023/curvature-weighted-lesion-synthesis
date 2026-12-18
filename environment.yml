@@ -1,0 +1,17 @@
+name: c311
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  # Install the CUDA build of PyTorch separately (README step 2).
+  - pip:
+      - numpy
+      - pandas
+      - scipy
+      - scikit-image
+      - opencv-python
+      - matplotlib
+      - pillow
+      - pyyaml
+      - ipykernel
+      - nbformat

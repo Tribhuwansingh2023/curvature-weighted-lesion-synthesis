@@ -1,0 +1,47 @@
+{
+  "mode": "research_all",
+  "models": [
+    "A",
+    "B",
+    "C",
+    "S",
+    "D",
+    "G",
+    "H"
+  ],
+  "size": 128,
+  "batch": 8,
+  "epochs": 20,
+  "detector_epochs": 25,
+  "critic_epochs": 22,
+  "seeds": [
+    42,
+    43
+  ],
+  "n_train": 1400,
+  "n_val": 300,
+  "n_test": 300,
+  "lr_g": 0.0002,
+  "lr_d": 0.0001,
+  "min_lr": 2e-05,
+  "lambda_l1": 100.0,
+  "lambda_edge": 25.0,
+  "alpha": 0.6,
+  "gain": 6.0,
+  "lambda_geo": 6.0,
+  "sigmas": [
+    1.5,
+    3.0
+  ],
+  "band_px": 2.0,
+  "data_dirs": [
+    "data",
+    ".",
+    "..",
+    "../.."
+  ],
+  "smooth_margin_px": 0.1,
+  "gen_width": 32,
+  "det_width": 32,
+  "critic_width": 24
+}
