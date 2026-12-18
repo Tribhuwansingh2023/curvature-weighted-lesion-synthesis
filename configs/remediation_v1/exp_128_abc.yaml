@@ -1,0 +1,90 @@
+# C311_REMEDIATION_V1 — Primary 128x128 Fair Comparison Configuration (Stage 7-9)
+# Compares A (Pix2Pix + valid-L1) vs B (Uniform valid border) vs C (Curvature-weighted border)
+# WITHOUT Critic coupling, strictly on leak-free split_v2.csv.
+experiment_id: C311_REMEDIATION_V1_128
+run_name: exp_128_abc
+description: >-
+  Controlled 128x128 comparison of A vs B vs C using pad_area_t05, RETR_TREE open-arc
+  contours, localized border_buffer_px=2, valid-masked L1/PatchGAN losses, equal
+  sum(W_B[valid]) == sum(W_C[valid]) == 1.0 parity, non-critic valid_composite selection,
+  and 3 matched seeds.
+
+output_root: results/C311_REMEDIATION_V1
+checkpoint_root: checkpoints/C311_REMEDIATION_V1
+log_root: logs/C311_REMEDIATION_V1
+
+dataset:
+  split_manifest: data/C311_REMEDIATION_V1/split_v2.csv
+  confirm_manifest: data/C311_REMEDIATION_V1/test_v2_manifest.csv
+  data_dir: data
+  cache_root: data/cache/C311_REMEDIATION_V1
+  train_split: train
+  val_split: validation
+  internal_test_split: internal_test
+  off_val_split: off_val_clean
+  confirm_cohort: confirm_clean_n573
+  preprocess_method: pad_area_t05
+  image_size: 128
+  batch_size: 8
+  num_workers: 0
+  pin_memory: true
+  horizontal_flip: true
+  allow_custom_size: false
+
+curvature:
+  contour_method: retr_tree
+  intersection_mode: localized
+  border_buffer_px: 2
+  exclude_touched_rim_band: true
+  band_px: 2.0
+  sigmas: [1.5, 3.0]
+  scale_with_resolution: true
+  alpha: 0.60
+  gain: 6.0
+  kappa_refs: null
+  kappa_ref_quantile: 0.95
+
+model:
+  gen_width: 32
+  disc_base_width: 32
+  use_spectral_norm: true
+  det_width: 32
+  critic_width: 24
+  use_critic: false
+  mask_outside_valid: true
+
+training:
+  variants: [A, B, C]
+  seeds: [42, 43, 44]
+  epochs: 20
+  det_epochs: 25
+  critic_epochs: 22
+  lr_g: 0.0002
+  lr_d: 0.0001
+  min_lr: 0.00002
+  betas: [0.5, 0.999]
+  grad_clip_norm: 5.0
+  grad_accum_steps: 1
+  lambda_l1: 100.0
+  lambda_edge: 25.0
+  lambda_geo: 6.0
+  mixed_precision: false
+  valid_patch_weighting: true
+  save_every_epoch_resume: true
+  device: auto
+  require_cuda: false
+  smoke_mode: false
+
+selection:
+  checkpoint_metric: val_composite_masked
+  mae_weight: 0.20
+  otsu_dice_weight: 0.40
+  otsu_bf1_weight: 0.40
+  mae_scale_ref: 0.50
+
+reproducibility:
+  deterministic_algorithms: true
+  deterministic_warn_only: false
+  cublas_workspace_config: ":4096:8"
+  cudnn_benchmark: false
+  cudnn_deterministic: true

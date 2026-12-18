@@ -49,6 +49,9 @@ reports/C311_REMEDIATION_V1/review_sheets/duplicate_review_sheet_*.png
 reports/C311_REMEDIATION_V1/blinded_human_study/sealed/
 reports/C311_REMEDIATION_V1/blinded_human_study/blind_images/
 reports/C311_REMEDIATION_V1/blinded_human_study/annotations/
+reports/C311_REMEDIATION_V1/BASELINE_SHA256_MANIFEST.json
+PROJECT_DETAILS.md
+*.tmp
 
 # OS & editor files
 .DS_Store

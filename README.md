@@ -8,7 +8,7 @@
 
 > **Important Scientific & Scope Disclosures**
 > - **Research Use Only — Not for Medical Diagnosis:** All code, models, and metrics in this repository study mask-conditioned dermoscopic synthesis and geometric boundary reconstruction fidelity. Automated medical diagnosis, malignancy classification, and clinical decision support are strictly out of scope.
-> - **Historical Experiments vs. Remediated Confirmation vs. Pending Retraining:** Quantitative model results currently reported in [`REPORT_REMEDIATED_V1.md`](reports/C311_REMEDIATION_V1/REPORT_REMEDIATED_V1.md) come from **re-evaluating frozen predictions of the historical run (`finetuned_128_d1d67463fe`, 2 seeds `{42, 43}`)** under the repaired Stage 6 evaluation engine on the deduplicated confirmation subset (`confirm_clean_n573`, $N=573$). Because prior smoke and finetuned runs had already scored `ISIC-2017_Test_v2`, these numbers represent a **retrospective cleaned confirmation analysis**, not an untouched prospective test set. **Stage 7–9 multi-seed (`3–5` seeds) controlled retraining at `128×128` and `256×256` has NOT yet been executed.**
+> - **Historical Experiments vs. Remediated Confirmation vs. Pending Retraining:** Quantitative model results currently reported in [`REPORT_REMEDIATED_V1.md`](reports/C311_REMEDIATION_V1/REPORT_REMEDIATED_V1.md) come from **re-evaluating frozen predictions of the historical run (`finetuned_128_d1d67463fe`, 2 seeds `{42, 43}`)** under the repaired Stage 6 evaluation engine on the deduplicated confirmation subset (`confirm_clean_n573`, $N=573$). Because prior smoke and finetuned runs had already scored `ISIC-2017_Test_v2`, these numbers represent a **retrospective cleaned confirmation analysis**, not an untouched prospective test set. **Stage 7 reproducibility, masked training, configuration, and inference modules are implemented and unit-verified; Stage 8 GPU smoke validation and Stage 9 multi-seed (`3–5` seeds) controlled retraining at `128×128` and `256×256` have NOT yet been executed.**
 > - **No Improvement on Inward Notches in `C`:** Pure curvature weighting (`C`) improves convex outward tips (`outward_tip_px` $\Delta = -0.6608\text{ px}$, $\text{holm } p = 0.0000$), **but does NOT improve concave inward notches** relative to uniform border weighting `B` (`inward_notch_px` $\Delta = +0.0371\text{ px}$, $n=343$, $\text{holm } p = 1.0000$, non-significant).
 > - **Un-Evaluated / Pending Benchmarks:** Perceptual metrics **`LPIPS`** and **`KID`** are **NOT EVALUATED** (absent offline dependencies/InceptionV3 weights), and the blinded two-annotator human tracing study is **PENDING (`pending_human_annotation`)**.
 > - **No Patient/Lesion Identifiers:** Official ISIC-2017 metadata provides only `image_id`, `age_approximate`, and `sex`. Image-level duplicates, re-encodes, shifted frames, and cross-resolution rescans (`49` clusters) are quarantined, while patient-level independence is not claimed.
@@ -26,7 +26,7 @@ In addition, auditing the initial `C311` pipeline (`finetuned_128_d1d67463fe`, d
 4. **Canvas-edge blindness** in both border-clipping checks and vignette flood-fill seeding on letterboxed frames.
 5. **Under-powered 2-seed comparisons**, unmasked `~valid` loss/checkpoint selection, and **detector–critic co-adaptation** producing bright outer-rim halos in `G`/`H`.
 
-The `C311_REMEDIATION_V1` suite resolves the data hygiene, geometry, preprocessing, border/vignette handling, and evaluation pipeline (`Stages 1–6`) before controlled Stage 7–9 multi-seed retraining.
+The `C311_REMEDIATION_V1` suite resolves data hygiene, geometry, preprocessing, border/vignette handling, evaluation (`Stages 1–6`), and reproducible config/training/inference tooling (`Stage 7`) before controlled Stage 8–9 smoke tests and multi-seed retraining.
 
 ---
 
@@ -37,6 +37,7 @@ The `C311_REMEDIATION_V1` suite resolves the data hygiene, geometry, preprocessi
 - **Inward-Normal `RETR_TREE` Curvature & Localized Border Buffering ([`src/curvature.py`](src/curvature.py), [`src/border_handling.py`](src/border_handling.py)):** Replaced `RETR_EXTERNAL` with full `RETR_TREE` hierarchy, continuous SDF inward-normal orientation, open-arc valid-rim splitting (`border_buffer_px=2`), and valid-mask confined `cKDTree` weight projection (`W[~valid] = 0`, $\sum W[\text{valid}] = 1.0$).
 - **Valid-Region Vignette & Artifact Detection ([`src/vignette.py`](src/vignette.py)):** Fixed letterbox corner blindness and white scanner-frame insulation (`F1 = 1.000` on `dev_calibration` $N=51$, `0.900` on `confirm_test_holdout` $N=30$), boosting non-learned Otsu Dice by `+0.0447` overall (`+0.1009` on vignetted images).
 - **Independent Multi-Evaluator & Bias Audit ([`src/metrics.py`](src/metrics.py), [`src/evaluation.py`](src/evaluation.py), [`src/human_eval.py`](src/human_eval.py)):** Decomposed sharp errors into `outward_tip_px` vs. `inward_notch_px`, proved `G`/`H` outer-rim halo artifacts via radial luminance profiling, reported `10` overlapping challenge strata, and built a blinded two-annotator multi-shape tracing workflow (`pending_human_annotation`).
+- **Reproducible Config, Valid-Masked Training & Inference CLI ([`src/config.py`](src/config.py), [`src/training.py`](src/training.py), [`src/inference.py`](src/inference.py), [`TRAINING_REPRODUCIBILITY_REPORT.md`](reports/C311_REMEDIATION_V1/TRAINING_REPRODUCIBILITY_REPORT.md)):** Enforced `split_v2` quarantine, single-resolution YAML specs (`128×128` and `256×256`), `valid_mask` loss/PatchGAN masking, exact `sum(W_B[valid]) == sum(W_C[valid]) == 1.0` parity, CUDA determinism + Windows multi-worker BLAS safeguards, non-circular `val_composite_masked` checkpointing with RNG-exact resume, and a validated mask-to-image inference CLI.
 
 ---
 
@@ -148,8 +149,15 @@ curvature-weighted-lesion-synthesis/
 │   ├── metrics.py             # Stage 6 valid-masked image/seg/boundary/statistical engine
 │   ├── evaluation.py          # Stage 6 multi-evaluator, radial halo & subgroup runner
 │   ├── human_eval.py          # Stage 6 blinded two-annotator study & agreement analyzer
+│   ├── config.py              # Stage 7 YAML config dataclasses, validators & provenance capture
+│   ├── training.py            # Stage 7 valid-masked training, W_B==W_C parity & exact resume
+│   ├── inference.py           # Stage 7 validated generator inference module & CLI
 │   └── trace.py               # Legacy single-polygon OpenCV tracer (preserved untouched)
-├── tests/                     # Automated unit & integration tests (unittest)
+├── configs/
+│   └── remediation_v1/
+│       ├── exp_128_abc.yaml   # Primary 128×128 A vs B vs C controlled 3-seed config
+│       └── exp_256_abc.yaml   # Controlled 256×256 config (grad_accum_steps=2, eff. batch=8)
+├── tests/                     # Automated unit & integration tests (unittest, 66 local tests)
 ├── notebooks/
 │   └── C311_Curvature_Research_Remediation_V1.ipynb
 ├── data/
@@ -167,6 +175,7 @@ curvature-weighted-lesion-synthesis/
 │       ├── EVALUATION_PROTOCOL.md
 │       ├── LIMITATIONS.md
 │       ├── REPRODUCIBILITY.md
+│       ├── TRAINING_REPRODUCIBILITY_REPORT.md
 │       ├── CHANGELOG.md
 │       ├── BASELINE_AUDIT.md
 │       ├── DATA_LEAKAGE_REPORT.md
@@ -188,7 +197,7 @@ curvature-weighted-lesion-synthesis/
 └── docs/                           # Historical baseline report & reference design docs
 ```
 
-*(Note: Raw ISIC-2017 ZIP archives, cached `.npy` tensors, `.pt` checkpoints, generated PNG outputs, bulk multi-MB per-image dumps, and the sealed blinded human study answer key are excluded via `.gitignore`. Planned Stage 7 modules `src/config.py` and `src/inference.py` are not yet implemented and are not present as placeholders.)*
+*(Note: Raw ISIC-2017 ZIP archives, cached `.npy` tensors, `.pt` checkpoints, generated PNG outputs, bulk multi-MB per-image dumps, and the sealed blinded human study answer key are excluded via `.gitignore`.)*
 
 ---
 
@@ -212,8 +221,8 @@ conda activate c311
 ```bash
 python -u -m unittest discover -s tests -v
 ```
-- The unit/integration tests covering `data_audit`, `preprocessing`, `curvature`, `border_handling`, `vignette`, `metrics`, `evaluation`, and `human_eval` use synthetic fixtures and run standalone without requiring the ISIC-2017 ZIPs (`51` self-contained tests).
-- `tests/test_historical_immutability.py` (`2` tests) automatically skips when the local `BASELINE_SHA256_MANIFEST.json` and raw historical files are absent, and verifies all `17,446` pre-existing files (`254` SHA-256 hashes) when run in the full local research workspace (`53 / 53` total).
+- The repository includes **`66` unit, integration, and baseline immutability tests** across `12` test modules (`data_audit`, `preprocessing`, `curvature`, `border_handling`, `vignette`, `metrics`, `evaluation`, `human_eval`, `config`, `training`, `inference`, and `historical_immutability`), verifying **`66 / 66` passing** in the full local research workspace.
+- `tests/test_historical_immutability.py` (`2` tests) and legacy checkpoint checks automatically skip when local historical files or `BASELINE_SHA256_MANIFEST.json` are absent (`test_split_v2_quarantine_zero_confirmation_leakage` additionally requires the official ISIC-2017 ZIP archives in `data/`).
 
 ### Reproducing Pipeline Stages (Requires Official ISIC-2017 ZIP Archives)
 Place the official ISIC-2017 Task 1 ZIP files (`ISIC-2017_Training_Data.zip`, `ISIC-2017_Training_Part1_GroundTruth.zip`, `ISIC-2017_Validation_Data.zip`, `ISIC-2017_Validation_Part1_GroundTruth.zip`, `ISIC-2017_Test_v2_Data.zip`, `ISIC-2017_Test_v2_Part1_GroundTruth.zip`) in `data/` and point `--metadata-root` to extracted metadata if stored externally:
@@ -225,6 +234,16 @@ python -m src.curvature --data-dir data --metadata-root <PATH_TO_ISIC_METADATA>
 python -m src.border_handling --data-dir data --metadata-root <PATH_TO_ISIC_METADATA>
 python -m src.vignette --data-dir data --metadata-root <PATH_TO_ISIC_METADATA>
 python -m src.evaluation --workers 3
+```
+
+### Stage 7 Training Pre-Flight & Validated Inference CLI
+```bash
+# Validate Stage 7 configs and print analytical MX330 VRAM/runtime estimates (no training)
+python -m src.training --config configs/remediation_v1/exp_128_abc.yaml --estimate-only
+python -m src.training --config configs/remediation_v1/exp_256_abc.yaml --estimate-only
+
+# Run validated inference on a binary lesion mask PNG or folder
+python -m src.inference --checkpoint PATH_TO_BEST_PT --input MASK_PATH --output OUTPUT_DIR
 ```
 
 ### Blinded Human Tracing Tool
@@ -252,12 +271,11 @@ python -m src.human_eval agreement --package reports/C311_REMEDIATION_V1/blinded
 7. **Un-Evaluated Metrics & Pending Human Study:** `LPIPS` and `KID` are **NOT EVALUATED** offline, and the two-annotator human study remains **`pending_human_annotation`**.
 8. **Out of Clinical Scope:** Does not validate diagnostic realism or clinical malignancy utility.
 
-### Research Status & Next Roadmap (`Stages 7–9`)
-- **Completed & Verified (`Stages 1–6`):** Audit, `split_v2.csv`, `pad_area_t05`, `RETR_TREE` curvature, localized `border_buffer_px=2`, vignette detector, Stage 6 confirmation & bias audit, blinded human study export, and `53/53` local unit tests.
-- **Pending Future Work (`Stages 7–9`):**
-  1. Implement `src/config.py`, `src/inference.py`, `valid_mask`-masked training losses, `W_B == W_C` parity enforcement, and composite valid-mask checkpoint selection.
-  2. Run Stage 8 GPU memory/shape/gradient smoke validation on `MX330 2.0 GiB` at `128×128` and `256×256`.
-  3. Execute Stage 9 multi-seed (`3–5` seeds) controlled comparison of **`A` vs. `B` vs. `C`** (and signed $+\kappa / -\kappa$ notch-tip weighting), evaluate online `LPIPS`/`KID`, and complete the two-annotator blinded tracing study.
+### Research Status & Next Roadmap (`Stages 8–9`)
+- **Completed & Verified (`Stages 1–7`):** Audit, `split_v2.csv`, `pad_area_t05`, `RETR_TREE` curvature, localized `border_buffer_px=2`, vignette detector, Stage 6 confirmation & bias audit, blinded human study export, Stage 7 YAML configs / deterministic valid-masked training / inference CLI (`src/config.py`, `src/training.py`, `src/inference.py`), and `66 / 66` local unit/integration tests.
+- **Pending Future Work (`Stages 8–9`):**
+  1. Run Stage 8 GPU memory/shape/gradient smoke validation on `MX330 2.0 GiB` at `128×128` and `256×256` using `configs/remediation_v1/exp_128_abc.yaml` and `exp_256_abc.yaml`.
+  2. Execute Stage 9 multi-seed (`3–5` seeds) controlled comparison of **`A` vs. `B` vs. `C`** (and signed $+\kappa / -\kappa$ notch-tip weighting), evaluate online `LPIPS`/`KID`, and complete the two-annotator blinded tracing study.
 
 ---
 
